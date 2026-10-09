@@ -1,0 +1,3 @@
+## Problem Statement
+
+People ask nutrition and health questions in everyday language, but the research that answers them is written in technical medical terms. Keyword search misses relevant studies because the words don't match. This project builds a RAG system that retrieves relevant PubMed abstracts for plain-language nutrition questions and generates answers that are grounded in, and cited to, those studies.

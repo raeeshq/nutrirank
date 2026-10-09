@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nutrirank"
+version = "0.1.0"
+description = "Multi-turn RAG chat API over nutrition research, with hybrid search and reranking"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.0",
+    "anthropic>=1.13.0",
+    "cohere>=7.1.1",
+    "fastapi>=0.142.2",
+    "openai>=3.16.2",
+    "pgvector>=0.5.0",
+    "psycopg[binary]>=3.3.6",
+    "pydantic>=2.13.5",
+    "pydantic-settings>=2.15.0",
+    "pyjwt>=2.15.0",
+    "sqlalchemy>=2.0.54",
+    "supabase>=2.31.0",
+    "uvicorn>=0.54.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.uv]
+default-groups = ["dev", "ingest"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "ipykernel>=7.4.0",
+    "pytest>=9.1.1",
+    "ruff>=0.16.9",
+]
+ingest = [
+    "pandas>=3.0.6",
+    "pyarrow>=25.0.1",
+    "tqdm>=4.70.1",
+]

@@ -1,0 +1,68 @@
+# ==============================================================================
+# Project root
+# ==============================================================================
+
+# Personal notes and agent instructions
+TODOS.md
+CLAUDE.md
+
+# ==============================================================================
+# Shared
+# ==============================================================================
+
+# Environment files (keep the committed examples)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# Editor directories and files
+.vscode/
+*.sw?
+
+# ==============================================================================
+# Backend (Python, uv)
+# ==============================================================================
+
+# Virtual environment
+/backend/.venv/
+
+# Python bytecode
+/backend/**/__pycache__/
+
+# Build output
+/backend/dist/
+
+# Tool caches
+/backend/.ruff_cache/
+/backend/.pytest_cache/
+
+# Jupyter (ipykernel)
+/backend/**/.ipynb_checkpoints/
+
+# ==============================================================================
+# Frontend (Vite + React, pnpm)
+# ==============================================================================
+
+# Dependencies
+/frontend/node_modules/
+
+# Build output
+/frontend/dist/
+/frontend/dist-ssr/
+
+# Local-only files (e.g. .env.local)
+/frontend/**/*.local
+
+# Package manager logs
+/frontend/logs/
+/frontend/**/npm-debug.log*
+/frontend/**/yarn-debug.log*
+/frontend/**/yarn-error.log*
+/frontend/**/pnpm-debug.log*
+/frontend/**/lerna-debug.log*
