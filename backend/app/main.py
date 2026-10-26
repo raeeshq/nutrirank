@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
@@ -11,16 +12,21 @@ from app.database.session import engine
 from app.repositories.chats import ChatNotFoundError
 from app.services.rag import build_pipeline
 
+logging.basicConfig(
+    level=settings.log_level,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
+
+logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Set up shared resources on startup and clean them up on shutdown."""
-    yield {
-        "pipeline": build_pipeline(),
-        "supabase": create_client(
-            settings.supabase.url, settings.supabase.publishable_key
-        ),
-    }
+    pipeline = build_pipeline()
+    supabase = create_client(settings.supabase.url, settings.supabase.publishable_key)
+    logger.info("Startup complete (environment=%s)", settings.environment)
+    yield {"pipeline": pipeline, "supabase": supabase}
     engine.dispose()
 
 

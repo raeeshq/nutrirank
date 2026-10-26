@@ -1,3 +1,4 @@
+import logging
 import uuid
 from collections.abc import Iterator
 from typing import Literal
@@ -10,6 +11,8 @@ from app.services.rag import RAGPipeline
 
 REFUSAL_MESSAGE = "Sorry, I can't help with that request."
 TITLE_LENGTH = 100
+
+logger = logging.getLogger(__name__)
 
 AnswerEvent = tuple[Literal["token", "refusal"], str]
 
@@ -74,6 +77,7 @@ class ChatService:
                 answer += chunk
                 yield "token", chunk
         except RefusalError:
+            logger.warning("Model refused to answer in chat %s", chat_id)
             answer = REFUSAL_MESSAGE
             yield "refusal", REFUSAL_MESSAGE
         self._repository.save_messages(

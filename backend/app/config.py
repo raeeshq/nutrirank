@@ -82,6 +82,7 @@ class Settings(BaseSettings):
 
     # The API docs (/docs, /redoc, /openapi.json) are only served in development.
     environment: Literal["development", "production"] = "production"
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     database: DatabaseSettings
     supabase: SupabaseSettings
     cohere: CohereSettings

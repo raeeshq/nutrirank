@@ -1,3 +1,4 @@
+import logging
 import uuid
 from collections.abc import Iterable
 from typing import Annotated
@@ -13,6 +14,8 @@ from app.services.chats import ChatService
 
 ERROR_MESSAGE = "Something went wrong while answering. Please try again."
 NOT_FOUND_MESSAGE = "This chat no longer exists."
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/chats", tags=["chats"])
 
@@ -84,6 +87,8 @@ def send_message(
         ):
             yield ServerSentEvent(data=data, event=event)
     except ChatNotFoundError:
+        logger.info("Chat %s not found, answer discarded", chat_id)
         yield ServerSentEvent(data=NOT_FOUND_MESSAGE, event="error")
     except Exception:
+        logger.exception("Answer stream failed for chat %s", chat_id)
         yield ServerSentEvent(data=ERROR_MESSAGE, event="error")
