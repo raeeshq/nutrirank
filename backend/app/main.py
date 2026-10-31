@@ -9,6 +9,7 @@ from supabase import create_client
 from app.api.routes import chats, health
 from app.config import settings
 from app.database.session import engine
+from app.observability import observability
 from app.repositories.chats import ChatNotFoundError
 from app.services.rag import build_pipeline
 
@@ -23,11 +24,14 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Set up shared resources on startup and clean them up on shutdown."""
-    pipeline = build_pipeline()
-    supabase = create_client(settings.supabase.url, settings.supabase.publishable_key)
-    logger.info("Startup complete (environment=%s)", settings.environment)
-    yield {"pipeline": pipeline, "supabase": supabase}
-    engine.dispose()
+    with observability():
+        pipeline = build_pipeline()
+        supabase = create_client(
+            settings.supabase.url, settings.supabase.publishable_key
+        )
+        logger.info("Startup complete (environment=%s)", settings.environment)
+        yield {"pipeline": pipeline, "supabase": supabase}
+        engine.dispose()
 
 
 app = FastAPI(

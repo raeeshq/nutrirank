@@ -1,3 +1,4 @@
+from langfuse import observe
 from openai import OpenAI
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import bindparam, text
@@ -22,6 +23,7 @@ class HybridSearch:
         self._session_factory = session_factory
         self._openai = openai
 
+    @observe(name="hybrid-search", as_type="retriever")
     def search(
         self, query: str, top_k: int = settings.retrieval.top_k
     ) -> list[SearchResult]:

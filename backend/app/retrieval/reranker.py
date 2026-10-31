@@ -1,4 +1,5 @@
 from cohere import ClientV2
+from langfuse import observe
 
 from app.config import settings
 from app.retrieval.schemas import RerankResult, SearchResult
@@ -10,6 +11,7 @@ class Reranker:
     def __init__(self, cohere: ClientV2) -> None:
         self._cohere = cohere
 
+    @observe(name="rerank")
     def rerank(
         self,
         query: str,

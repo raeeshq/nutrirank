@@ -3,6 +3,8 @@ import uuid
 from collections.abc import Iterator
 from typing import Literal
 
+from langfuse import get_client, observe, propagate_attributes
+
 from app.config import settings
 from app.database.models import Chat, Message
 from app.generation.generator import RefusalError
@@ -53,6 +55,7 @@ class ChatService:
                 raise
             return []
 
+    @observe(name="chat-answer", capture_input=False, capture_output=False)
     def stream_answer(
         self,
         user_id: uuid.UUID,
@@ -70,19 +73,28 @@ class ChatService:
         - Chat deleted while answering: raises ChatNotFoundError.
 
         The first message of a `new_chat` creates the chat with the given id.
+
+        Each answer is one Langfuse trace, grouped into a session per chat.
         """
-        answer = ""
-        try:
-            for chunk in self._pipeline.stream(query, history):
-                answer += chunk
-                yield "token", chunk
-        except RefusalError:
-            logger.warning("Model refused to answer in chat %s", chat_id)
-            answer = REFUSAL_MESSAGE
-            yield "refusal", REFUSAL_MESSAGE
-        self._repository.save_messages(
-            user_id, chat_id, query, answer, create=new_chat, title=_chat_title(query)
-        )
+        with propagate_attributes(user_id=str(user_id), session_id=str(chat_id)):
+            answer = ""
+            try:
+                for chunk in self._pipeline.stream(query, history):
+                    answer += chunk
+                    yield "token", chunk
+            except RefusalError:
+                logger.warning("Model refused to answer in chat %s", chat_id)
+                answer = REFUSAL_MESSAGE
+                yield "refusal", REFUSAL_MESSAGE
+            get_client().update_current_span(input=query, output=answer)
+            self._repository.save_messages(
+                user_id,
+                chat_id,
+                query,
+                answer,
+                create=new_chat,
+                title=_chat_title(query),
+            )
 
 
 def _chat_title(query: str) -> str:

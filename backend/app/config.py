@@ -50,6 +50,14 @@ class AnthropicSettings(BaseModel):
     max_retries: int = 2
 
 
+class LangfuseSettings(BaseModel):
+    """Langfuse project keys and the URL that traces are sent to."""
+
+    public_key: str
+    secret_key: SecretStr
+    base_url: str
+
+
 class RetrievalSettings(BaseModel):
     """How many candidates hybrid search returns and how many survive reranking."""
 
@@ -88,6 +96,7 @@ class Settings(BaseSettings):
     cohere: CohereSettings
     openai: OpenAISettings
     anthropic: AnthropicSettings
+    langfuse: LangfuseSettings
     retrieval: RetrievalSettings = RetrievalSettings()
     chat: ChatSettings = ChatSettings()
     cors: CORSSettings = CORSSettings()
