@@ -3,7 +3,7 @@ from sqlalchemy import Computed, Index, Text
 from sqlalchemy.dialects.postgresql import TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.config import settings
+from app.core.config import settings
 from app.database.base import Base
 
 

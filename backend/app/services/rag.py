@@ -4,7 +4,7 @@ from anthropic import Anthropic
 from cohere import ClientV2
 from openai import OpenAI
 
-from app.config import settings
+from app.core.config import settings
 from app.database.models import Message
 from app.database.session import SessionLocal
 from app.generation.generator import Generator

@@ -1,7 +1,7 @@
 from cohere import ClientV2
 from langfuse import observe
 
-from app.config import settings
+from app.core.config import settings
 from app.retrieval.schemas import RerankResult, SearchResult
 
 

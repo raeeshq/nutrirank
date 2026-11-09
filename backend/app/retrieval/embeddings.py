@@ -1,6 +1,6 @@
 from openai import OpenAI
 
-from app.config import settings
+from app.core.config import settings
 
 
 def embed_texts(client: OpenAI, texts: list[str]) -> list[list[float]]:

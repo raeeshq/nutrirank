@@ -3,7 +3,7 @@ from typing import Any
 
 from anthropic import Anthropic
 
-from app.config import settings
+from app.core.config import settings
 from app.database.models import Message
 from app.generation.prompts import GENERATOR_SYSTEM_PROMPT
 from app.retrieval.schemas import RerankResult

@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from langfuse import Langfuse
 from opentelemetry.instrumentation.anthropic import AnthropicInstrumentor
 
-from app.config import settings
+from app.core.config import settings
 
 
 @contextmanager

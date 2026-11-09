@@ -2,7 +2,7 @@ from collections.abc import Sequence
 
 from anthropic import Anthropic
 
-from app.config import settings
+from app.core.config import settings
 from app.database.models import Message
 from app.generation.prompts import REWRITER_SYSTEM_PROMPT
 

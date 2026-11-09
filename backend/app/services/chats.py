@@ -5,7 +5,7 @@ from typing import Literal
 
 from langfuse import get_client, observe, propagate_attributes
 
-from app.config import settings
+from app.core.config import settings
 from app.database.models import Chat, Message
 from app.database.repositories.chats import ChatNotFoundError, ChatRepository
 from app.generation.generator import RefusalError

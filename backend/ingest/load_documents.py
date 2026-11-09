@@ -1,6 +1,6 @@
 import math
 
-from app.config import settings
+from app.core.config import settings
 from app.database.models import Document
 from app.database.session import SessionLocal
 from app.retrieval.embeddings import embed_texts
