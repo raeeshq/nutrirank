@@ -6,8 +6,8 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWTError
 from supabase import AuthError, Client
 
+from app.database.repositories.chats import ChatRepository
 from app.database.session import SessionLocal
-from app.repositories.chats import ChatRepository
 from app.services.chats import ChatService
 from app.services.rag import RAGPipeline
 

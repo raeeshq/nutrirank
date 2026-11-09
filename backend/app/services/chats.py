@@ -7,8 +7,8 @@ from langfuse import get_client, observe, propagate_attributes
 
 from app.config import settings
 from app.database.models import Chat, Message
+from app.database.repositories.chats import ChatNotFoundError, ChatRepository
 from app.generation.generator import RefusalError
-from app.repositories.chats import ChatNotFoundError, ChatRepository
 from app.services.rag import RAGPipeline
 
 REFUSAL_MESSAGE = "Sorry, I can't help with that request."

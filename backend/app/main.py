@@ -8,9 +8,9 @@ from supabase import create_client
 
 from app.api.routes import chats, health
 from app.config import settings
+from app.database.repositories.chats import ChatNotFoundError
 from app.database.session import engine
 from app.observability import observability
-from app.repositories.chats import ChatNotFoundError
 from app.services.rag import build_pipeline
 
 logging.basicConfig(

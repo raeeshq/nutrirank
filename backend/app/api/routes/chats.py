@@ -9,7 +9,7 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 from app.api.dependencies import get_chat_service, get_current_user_id
 from app.api.schemas import ChatSummary, MessageRequest, MessageResponse
 from app.database.models import Chat, Message
-from app.repositories.chats import ChatNotFoundError
+from app.database.repositories.chats import ChatNotFoundError
 from app.services.chats import ChatService
 
 ERROR_MESSAGE = "Something went wrong while answering. Please try again."
