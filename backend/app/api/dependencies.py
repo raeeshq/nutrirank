@@ -17,11 +17,17 @@ def get_pipeline(request: Request) -> RAGPipeline:
     return request.state.pipeline
 
 
+PipelineDep = Annotated[RAGPipeline, Depends(get_pipeline)]
+
+
 def get_chat_service(
-    pipeline: Annotated[RAGPipeline, Depends(get_pipeline)],
+    pipeline: PipelineDep,
 ) -> ChatService:
     """Return a chat service whose repository opens database sessions as needed."""
     return ChatService(ChatRepository(SessionLocal), pipeline)
+
+
+ChatServiceDep = Annotated[ChatService, Depends(get_chat_service)]
 
 
 def get_current_user_id(
@@ -45,3 +51,6 @@ def get_current_user_id(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return user_id
+
+
+CurrentUserId = Annotated[uuid.UUID, Depends(get_current_user_id)]

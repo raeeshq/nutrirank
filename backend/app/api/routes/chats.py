@@ -6,11 +6,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, status
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
-from app.api.dependencies import get_chat_service, get_current_user_id
+from app.api.dependencies import ChatServiceDep, CurrentUserId
 from app.api.schemas import ChatSummary, MessageRequest, MessageResponse
 from app.database.models import Chat, Message
 from app.database.repositories.chats import ChatNotFoundError
-from app.services.chats import ChatService
 
 ERROR_MESSAGE = "Something went wrong while answering. Please try again."
 NOT_FOUND_MESSAGE = "This chat no longer exists."
@@ -22,8 +21,8 @@ router = APIRouter(prefix="/chats", tags=["chats"])
 
 @router.get("", response_model=list[ChatSummary])
 def list_chats(
-    user_id: Annotated[uuid.UUID, Depends(get_current_user_id)],
-    service: Annotated[ChatService, Depends(get_chat_service)],
+    user_id: CurrentUserId,
+    service: ChatServiceDep,
 ) -> list[Chat]:
     """List the user's chats, most recently active first."""
     return service.list_chats(user_id)
@@ -32,8 +31,8 @@ def list_chats(
 @router.get("/{chat_id}/messages", response_model=list[MessageResponse])
 def list_messages(
     chat_id: uuid.UUID,
-    user_id: Annotated[uuid.UUID, Depends(get_current_user_id)],
-    service: Annotated[ChatService, Depends(get_chat_service)],
+    user_id: CurrentUserId,
+    service: ChatServiceDep,
 ) -> list[Message]:
     """List a chat's messages, oldest first."""
     return service.list_messages(user_id, chat_id)
@@ -42,8 +41,8 @@ def list_messages(
 @router.delete("/{chat_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_chat(
     chat_id: uuid.UUID,
-    user_id: Annotated[uuid.UUID, Depends(get_current_user_id)],
-    service: Annotated[ChatService, Depends(get_chat_service)],
+    user_id: CurrentUserId,
+    service: ChatServiceDep,
 ) -> None:
     """Delete a chat and its messages."""
     service.delete_chat(user_id, chat_id)
@@ -52,8 +51,8 @@ def delete_chat(
 def get_history(
     chat_id: uuid.UUID,
     body: MessageRequest,
-    user_id: Annotated[uuid.UUID, Depends(get_current_user_id)],
-    service: Annotated[ChatService, Depends(get_chat_service)],
+    user_id: CurrentUserId,
+    service: ChatServiceDep,
 ) -> list[Message]:
     """Return the chat's latest messages for use as context, or 404.
 
@@ -62,13 +61,16 @@ def get_history(
     return service.get_history(user_id, chat_id, body.new_chat)
 
 
+HistoryDep = Annotated[list[Message], Depends(get_history)]
+
+
 @router.post("/{chat_id}/messages", response_class=EventSourceResponse)
 def send_message(
     chat_id: uuid.UUID,
     body: MessageRequest,
-    user_id: Annotated[uuid.UUID, Depends(get_current_user_id)],
-    history: Annotated[list[Message], Depends(get_history)],
-    service: Annotated[ChatService, Depends(get_chat_service)],
+    user_id: CurrentUserId,
+    history: HistoryDep,
+    service: ChatServiceDep,
 ) -> Iterable[ServerSentEvent]:
     """Stream an answer to the question as `token` events, using the chat so far as context.
 
