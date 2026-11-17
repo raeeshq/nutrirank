@@ -38,3 +38,15 @@ dev = [
     "ruff>=0.16.9",
     "tqdm>=4.70.1",
 ]
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--import-mode=importlib"]
+strict = true
+
+[tool.ruff]
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]

@@ -30,8 +30,10 @@ async def lifespan(app: FastAPI):
             settings.supabase.url, settings.supabase.publishable_key
         )
         logger.info("Startup complete (environment=%s)", settings.environment)
-        yield {"pipeline": pipeline, "supabase": supabase}
-        engine.dispose()
+        try:
+            yield {"pipeline": pipeline, "supabase": supabase}
+        finally:
+            engine.dispose()
 
 
 app = FastAPI(

@@ -1,14 +1,14 @@
 import math
 
-from app.core.config import settings
-from app.database.models import Document
-from app.database.session import SessionLocal
-from app.retrieval.embeddings import embed_texts
 from openai import OpenAI
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 from tqdm import tqdm
 
+from app.core.config import settings
+from app.database.models import Document
+from app.database.session import SessionLocal
+from app.retrieval.embeddings import embed_texts
 from ingest.corpus import batches, embedding_texts, load_corpus
 
 BATCH_SIZE = 100
