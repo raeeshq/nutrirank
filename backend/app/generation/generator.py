@@ -1,12 +1,18 @@
 from collections.abc import Iterator, Sequence
+from pathlib import Path
 from typing import Any
 
 from anthropic import Anthropic
 
 from app.core.config import settings
 from app.database.models import Message
-from app.generation.prompts import GENERATOR_SYSTEM_PROMPT
 from app.retrieval.schemas import RerankResult
+
+GENERATOR_SYSTEM_PROMPT = (
+    (Path(__file__).parent / "prompts" / "generator.md")
+    .read_text(encoding="utf-8")
+    .strip()
+)
 
 
 class RefusalError(Exception):

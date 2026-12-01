@@ -1,10 +1,16 @@
 from collections.abc import Sequence
+from pathlib import Path
 
 from anthropic import Anthropic
 
 from app.core.config import settings
 from app.database.models import Message
-from app.generation.prompts import REWRITER_SYSTEM_PROMPT
+
+REWRITER_SYSTEM_PROMPT = (
+    (Path(__file__).parent / "prompts" / "rewriter.md")
+    .read_text(encoding="utf-8")
+    .strip()
+)
 
 
 class QueryRewriter:
