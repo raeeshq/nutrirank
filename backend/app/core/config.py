@@ -24,7 +24,7 @@ class CohereSettings(BaseModel):
     """Cohere client and model used to rerank retrieved chunks."""
 
     api_key: SecretStr
-    rerank_model: str = "rerank-v4.0-fast"
+    rerank_model: str = "rerank-v5.0-fast"
     timeout: float = 10.0
     max_retries: int = 2
 
@@ -61,8 +61,8 @@ class LangfuseSettings(BaseModel):
 class RetrievalSettings(BaseModel):
     """How many candidates hybrid search returns and how many survive reranking."""
 
-    top_k: int = 20
-    top_n: int = 5
+    top_k: int = Field(default=50, ge=1)
+    top_n: int = Field(default=5, ge=1)
 
 
 class ChatSettings(BaseModel):
