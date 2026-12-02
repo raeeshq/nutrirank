@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Do eggs raise cholesterol?",
+    "answerable": true
+  },
+  {
+    "query": "If I cook broccoli, is there a way to keep the cancer-fighting compound sulforaphane from being lost?",
+    "answerable": true
+  },
+  {
+    "query": "My mom has Alzheimer's and gets really agitated. Could turmeric help with her symptoms?",
+    "answerable": true
+  },
+  {
+    "query": "Should I eat walnuts if my partner and I are trying to have a baby?",
+    "answerable": true
+  },
+  {
+    "query": "does adding blueberries to breakfast do anything",
+    "answerable": true
+  },
+  {
+    "query": "I have type 2 diabetes. Will fish oil supplements help my blood sugar or my cholesterol?",
+    "answerable": true
+  },
+  {
+    "query": "Is soy safe for women worried about breast cancer, or does it raise the risk?",
+    "answerable": true
+  },
+  {
+    "query": "Why would someone suddenly become allergic to red meat as an adult?",
+    "answerable": true
+  },
+  {
+    "query": "green tea good for blood vessels?",
+    "answerable": true
+  },
+  {
+    "query": "Is dark chocolate actually good for your heart or is that a myth?",
+    "answerable": true
+  },
+  {
+    "query": "Should I cut back on processed meat to lower my diabetes risk?",
+    "answerable": true
+  },
+  {
+    "query": "Does a low-fiber diet cause diverticulosis?",
+    "answerable": true
+  },
+  {
+    "query": "Does cooking garlic ruin its health benefits, or is it just as good as raw?",
+    "answerable": true
+  },
+  {
+    "query": "I drink 4 or 5 cups of coffee a day. Is that shortening my life?",
+    "answerable": true
+  },
+  {
+    "query": "Flaxseed oil vs hempseed oil, which one is better for cholesterol?",
+    "answerable": true
+  },
+  {
+    "query": "Should I steam my kale and collard greens or eat them raw to help lower cholesterol?",
+    "answerable": true
+  },
+  {
+    "query": "Which brand of protein powder is best for bulking?",
+    "answerable": false
+  },
+  {
+    "query": "Can you give me a recipe for vegan lasagna my kids will like?",
+    "answerable": false
+  },
+  {
+    "query": "What running shoes are best for flat feet?",
+    "answerable": false
+  },
+  {
+    "query": "How much does a personal trainer usually cost per month?",
+    "answerable": false
+  }
+]
